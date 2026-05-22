@@ -142,6 +142,47 @@ export default function HomeScreen() {
           )}
         </View>
 
+        {/* Java Basics course */}
+        <View style={styles.section}>
+          <Text variant="titleMedium" style={[styles.sectionTitle, { marginBottom: 12 }]}>
+            Start Learning
+          </Text>
+          <TouchableOpacity
+            onPress={() => router.push('/course/java-basics/learn')}
+            activeOpacity={0.85}
+          >
+            <Card style={styles.javaCard} mode="elevated">
+              <Card.Content>
+                <View style={styles.javaCardRow}>
+                  <View style={styles.javaIcon}>
+                    <Text style={styles.javaEmoji}>☕</Text>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Chip compact style={{ backgroundColor: '#EEF2FF', alignSelf: 'flex-start', marginBottom: 6 }}>
+                      Beginner
+                    </Chip>
+                    <Text variant="titleSmall" style={{ fontWeight: '700', marginBottom: 2 }}>
+                      Java Basics
+                    </Text>
+                    <Text variant="bodySmall" style={{ color: '#666' }}>
+                      Variables, loops, OOP and more · 6 units
+                    </Text>
+                  </View>
+                </View>
+                <Button
+                  mode="contained"
+                  icon="play"
+                  style={{ marginTop: 12 }}
+                  contentStyle={{ paddingVertical: 4 }}
+                  onPress={() => router.push('/course/java-basics/learn')}
+                >
+                  Start Learning
+                </Button>
+              </Card.Content>
+            </Card>
+          </TouchableOpacity>
+        </View>
+
         {/* Sign out */}
         <Button
           mode="outlined"
@@ -194,4 +235,15 @@ const styles = StyleSheet.create({
   progressBar: { height: 6, borderRadius: 3 },
   progressLabel: { color: '#888', marginTop: 4 },
   logoutBtn: { marginHorizontal: 20, marginTop: 8 },
+  javaCard: { borderRadius: 12 },
+  javaCardRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  javaIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: 12,
+    backgroundColor: '#FFF7ED',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  javaEmoji: { fontSize: 28 },
 });

@@ -161,20 +161,31 @@ export default function CourseDetailScreen() {
         {/* Enroll / progress */}
         <View style={styles.enrollSection}>
           {course.isEnrolled ? (
-            <View style={styles.progressBox}>
-              <View style={styles.progressHeader}>
-                <Icon source="check-circle" size={20} color="#16A34A" />
-                <Text variant="labelLarge" style={{ color: '#16A34A', marginLeft: 6 }}>
-                  Enrolled
-                </Text>
+            <View>
+              <View style={styles.progressBox}>
+                <View style={styles.progressHeader}>
+                  <Icon source="check-circle" size={20} color="#16A34A" />
+                  <Text variant="labelLarge" style={{ color: '#16A34A', marginLeft: 6 }}>
+                    Enrolled
+                  </Text>
+                </View>
+                {course.enrollment?.progress && (
+                  <Text variant="bodySmall" style={{ color: '#666', marginTop: 4 }}>
+                    {course.enrollment.progress.completedLessons} /{' '}
+                    {course.enrollment.progress.totalLessons} lessons completed (
+                    {Number(course.enrollment.progress.progressPercent).toFixed(0)}%)
+                  </Text>
+                )}
               </View>
-              {course.enrollment?.progress && (
-                <Text variant="bodySmall" style={{ color: '#666', marginTop: 4 }}>
-                  {course.enrollment.progress.completedLessons} /{' '}
-                  {course.enrollment.progress.totalLessons} lessons completed (
-                  {Number(course.enrollment.progress.progressPercent).toFixed(0)}%)
-                </Text>
-              )}
+              <Button
+                mode="contained"
+                icon="play"
+                onPress={() => router.push(`/course/${slug}/learn`)}
+                style={{ marginTop: 10 }}
+                contentStyle={{ paddingVertical: 6 }}
+              >
+                Start Learning
+              </Button>
             </View>
           ) : (
             <Button
